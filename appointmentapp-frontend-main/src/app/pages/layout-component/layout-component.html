@@ -52,11 +52,21 @@
                 <span>Patient</span>
             </button>
             <mat-divider></mat-divider>
+            <mat-divider></mat-divider>
             <button class="myButton" mat-menu-item (click)="sidenav.toggle()"
                 routerLink="/pages/medic" style="cursor: pointer">
                 <mat-icon>healing</mat-icon>
-                <span>Medic</span>
+                <span>Medics</span> <!-- Puedes cambiar "Medics" a "Médicos" aquí si quieres -->
             </button>
+
+            <mat-divider></mat-divider> <!-- DIVISOR CORREGIDO -->
+
+            <button class="myButton" mat-menu-item (click)="sidenav.toggle()"
+                routerLink="/pages/product" style="cursor: pointer">
+                <mat-icon>medication</mat-icon>
+                <span>Productos</span> <!-- TEXTO CORREGIDO -->
+            </button>
+            <mat-divider></mat-divider>
             <mat-divider></mat-divider>
             <button class="myButton"  mat-menu-item (click)="sidenav.toggle()"
                 routerLink="/pages/project" style="cursor: pointer">
