@@ -6,7 +6,9 @@ import com.health.repository.IGenericRepository;
 import com.health.service.ICategoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import jakarta.transaction.Transactional;
 
+@Transactional
 @Service
 @RequiredArgsConstructor
 public class CategoryService extends GenericService <Category, Integer> implements ICategoryService {

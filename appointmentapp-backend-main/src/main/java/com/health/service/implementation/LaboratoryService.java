@@ -6,7 +6,9 @@ import com.health.repository.ILaboratoryRepository;
 import com.health.service.ILaboratoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import jakarta.transaction.Transactional;
 
+@Transactional
 @Service
 @RequiredArgsConstructor
 public class LaboratoryService extends GenericService<Laboratory, Integer> implements ILaboratoryService {

@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog'; // <-- Importante
 import { Product } from '../../../model/product';
 import { ProductService } from '../../../services/product-service';
 import { Category } from '../../../model/category';
@@ -10,6 +10,8 @@ import { Laboratory } from '../../../model/laboratory';
 import { CategoryService } from '../../../services/category-service';
 import { FamilyService } from '../../../services/family-service';
 import { LaboratoryService } from '../../../services/laboratory-service';
+
+// Módulos de Material para el formulario
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -32,20 +34,20 @@ export class ProductModalComponent implements OnInit {
   form: FormGroup;
   isEditMode: boolean = false;
   product: Product;
-  minDate: Date; // <-- Propiedad para la fecha mínima
+  minDate: Date;
   categories: Category[] = [];
   families: Family[] = [];
   laboratories: Laboratory[] = [];
 
   constructor(
-    private dialogRef: MatDialogRef<ProductModalComponent>,
-    @Inject(MAT_DIALOG_DATA) private data: Product,
+    private dialogRef: MatDialogRef<ProductModalComponent>, // Correcta inyección
+    @Inject(MAT_DIALOG_DATA) private data: Product, // Recibimos datos
     private productService: ProductService,
     private categoryService: CategoryService,
     private familyService: FamilyService,
     private laboratoryService: LaboratoryService
   ) {
-    this.minDate = new Date(); // <-- Inicializa la fecha mínima a hoy
+    this.minDate = new Date();
   }
 
   ngOnInit(): void {
@@ -54,16 +56,16 @@ export class ProductModalComponent implements OnInit {
     this.loadDropdowns();
 
     this.form = new FormGroup({
-      idProduct: new FormControl(this.isEditMode ? this.product.idProduct : null),
-      name: new FormControl(this.isEditMode ? this.product.name : '', [Validators.required, Validators.minLength(5)]),
-      presentation: new FormControl(this.isEditMode ? this.product.presentation : '', Validators.required),
-      description: new FormControl(this.isEditMode ? this.product.description : '', Validators.required),
-      unitPrice: new FormControl(this.isEditMode ? this.product.unitPrice : 0, [Validators.required, Validators.min(0)]),
-      stock: new FormControl(this.isEditMode ? this.product.stock : 0, [Validators.required, Validators.min(0)]),
-      expired: new FormControl(this.isEditMode ? new Date(this.product.expired) : new Date(), Validators.required),
-      category: new FormControl(this.isEditMode ? this.product.category : null, Validators.required),
-      family: new FormControl(this.isEditMode ? this.product.family : null, Validators.required),
-      laboratory: new FormControl(this.isEditMode ? this.product.laboratory : null, Validators.required),
+        idProduct: new FormControl(this.isEditMode ? this.product.idProduct : null),
+        name: new FormControl(this.isEditMode ? this.product.name : '', [Validators.required, Validators.minLength(5)]),
+        presentation: new FormControl(this.isEditMode ? this.product.presentation : '', Validators.required),
+        description: new FormControl(this.isEditMode ? this.product.description : '', Validators.required),
+        unitPrice: new FormControl(this.isEditMode ? this.product.unitPrice : 0, [Validators.required, Validators.min(0)]),
+        stock: new FormControl(this.isEditMode ? this.product.stock : 0, [Validators.required, Validators.min(0)]),
+        expired: new FormControl(this.isEditMode ? new Date(this.product.expired) : new Date(), Validators.required),
+        category: new FormControl(this.isEditMode ? this.product.category : null, Validators.required),
+        family: new FormControl(this.isEditMode ? this.product.family : null, Validators.required),
+        laboratory: new FormControl(this.isEditMode ? this.product.laboratory : null, Validators.required),
     });
   }
 
@@ -74,14 +76,20 @@ export class ProductModalComponent implements OnInit {
   }
 
   save() {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
+
+  console.log('Botón Guardar presionado');
+  console.log('¿El formulario es válido?', this.form.valid);
+  console.log('Valor actual del formulario:', this.form.value);
+
+
+  if (this.form.invalid) {
+    this.form.markAllAsTouched();  
+    return;
+  }
 
     const productData: Product = this.form.value;
 
-    const operation = this.isEditMode
+    const operation = this.isEditMode 
       ? this.productService.update(productData.idProduct, productData)
       : this.productService.save(productData);
 
@@ -93,7 +101,7 @@ export class ProductModalComponent implements OnInit {
     });
   }
 
-  close(status?: string) {
+  close(status?: string){
     this.dialogRef.close(status);
   }
 
@@ -104,4 +112,3 @@ export class ProductModalComponent implements OnInit {
     return o1 === o2;
   }
 }
-

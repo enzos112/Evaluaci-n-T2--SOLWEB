@@ -6,7 +6,9 @@ import com.health.repository.IFamilyRepository;
 import com.health.service.IFamilyService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import jakarta.transaction.Transactional;
 
+@Transactional
 @Service
 @RequiredArgsConstructor
 public class FamilyService extends GenericService<Family, Integer> implements IFamilyService {

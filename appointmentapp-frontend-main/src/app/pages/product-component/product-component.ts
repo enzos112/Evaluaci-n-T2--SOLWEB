@@ -3,7 +3,7 @@ import { Product } from '../../model/product';
 import { ProductService } from '../../services/product-service';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog'; // <-- Importante
+import { MatDialog } from '@angular/material/dialog'; 
 import { ProductModalComponent } from './product-modal/product-modal';
 
 @Component({
@@ -19,7 +19,7 @@ export class ProductComponent implements OnInit {
 
   constructor(
     private productService: ProductService,
-    private dialog: MatDialog // <-- Inyectamos MatDialog
+    private dialog: MatDialog 
   ) {}
 
   ngOnInit(): void {
@@ -32,11 +32,11 @@ export class ProductComponent implements OnInit {
     });
   }
 
-  // Función para abrir el diálogo de Material
+  
   openDialog(product?: Product) {
     this.dialog.open(ProductModalComponent, {
-      width: '800px', // Ancho del modal
-      data: product // Enviamos el producto al modal
+      width: '800px', 
+      data: product 
     });
   }
 
